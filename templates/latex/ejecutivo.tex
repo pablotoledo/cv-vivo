@@ -1,0 +1,177 @@
+% ============================================================
+% ejecutivo.tex — Executive / C-Level CV Template for CV Vivo
+% Template: moderncv banking blue | Compiler: XeLaTeX / pdfLaTeX
+% Version: 1.0.0 | CV Vivo pdf-renderer compatible
+%
+% LAYOUT ORDER: Executive Profile → Core Competencies →
+%               Experience (with scope) → Key Achievements →
+%               Education → Board / Advisory Roles (optional)
+%
+% PLACEHOLDER REFERENCE (replaced by pdf-renderer agent):
+%   %%PLACEHOLDER:NAME%%            → Full name
+%   %%PLACEHOLDER:TITLE%%           → Executive title (CEO, CTO, VP…)
+%   %%PLACEHOLDER:EMAIL%%           → Email address
+%   %%PLACEHOLDER:PHONE%%           → Phone number
+%   %%PLACEHOLDER:LINKEDIN%%        → LinkedIn username
+%   %%PLACEHOLDER:GITHUB%%          → GitHub username (omit if not relevant)
+%   %%PLACEHOLDER:SUMMARY%%         → 5-7 line executive profile paragraph
+%   %%PLACEHOLDER:COMPETENCIES%%    → Comma-separated keyword list (inline)
+%   %%PLACEHOLDER:EXPERIENCE%%      → \cventry blocks with scope metadata
+%   %%PLACEHOLDER:ACHIEVEMENTS%%    → Tabular rows: \achievementrow{}{}{} 
+%   %%PLACEHOLDER:EDUCATION%%       → \cventry blocks
+%   %%PLACEHOLDER:BOARD%%           → \cventry blocks for board/advisory roles
+%
+% SPECIAL CHARACTERS — escape in injected content:
+%   &  → \&    %  → \%    $  → \$    #  → \#
+%   _  → \_    ^  → \^{}  ~  → \~{}
+% ============================================================
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% ----- Theme -----
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% ----- Header: name and title on separate lines, similar size -----
+\renewcommand*{\namefont}{\fontsize{20}{24}\mdseries\upshape}
+\renewcommand*{\titlefont}{\fontsize{18}{22}\mdseries\upshape}
+\renewcommand*{\titlesymbol}{\\[0.3em]}
+
+% ----- Font -----
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Source Sans Pro}[
+    BoldFont   = {Source Sans Pro Bold},
+    ItalicFont = {Source Sans Pro Italic}
+  ]
+\fi
+
+% ----- Page geometry -----
+% Slightly more generous margins for executive readability.
+\usepackage[scale=0.80]{geometry}
+\recomputelengths
+
+% ----- ATS Unicode layer (REQUIRED) -----
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% ----- Hyperlinks (REQUIRED) -----
+\usepackage[hidelinks, unicode, bookmarks=false]{hyperref}
+
+% ----- Tables (used by Key Achievements section) -----
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+
+% ----- Microtype -----
+\ifXeTeX\else
+  \usepackage{microtype}
+\fi
+
+% ============================================================
+% HELPER COMMAND — Key Achievements table row
+% Usage: \achievementrow{Initiative}{Outcome}{Scope/Context}
+% Renderer injects one \achievementrow per achievement.
+% ============================================================
+\newcommand{\achievementrow}[3]{%
+  \textbf{#1} & #2 & \textit{#3} \\[2pt]%
+}
+
+% ============================================================
+% PERSONAL INFORMATION
+% ============================================================
+\name{%%PLACEHOLDER:NAME%%}{}
+\title{%%PLACEHOLDER:TITLE%%}
+\phone[mobile]{%%PLACEHOLDER:PHONE%%}
+\email{%%PLACEHOLDER:EMAIL%%}
+\social[linkedin]{%%PLACEHOLDER:LINKEDIN%%}
+% GitHub is optional for executives — uncomment if provided:
+% \social[github]{%%PLACEHOLDER:GITHUB%%}
+
+% Uncomment for EU market:
+% \photo[64pt][0.4pt]{photo.jpg}
+
+% ============================================================
+\begin{document}
+\makecvtitle
+
+% ----- EXECUTIVE PROFILE -----------------------------------
+% LONGER THAN base.tex — target 5-7 lines.
+% Should capture: industry scope, P\&L / org size, transformation
+% narrative, and signature leadership style.
+% Renderer injects a plain paragraph. No \cvitem wrapper.
+\section{Executive Profile}
+%%PLACEHOLDER:SUMMARY%%
+
+% ----- CORE COMPETENCIES -----------------------------------
+% A single dense line of strategic keywords — maximises keyword
+% density for executive search algorithms and board recruiters.
+%
+% Renderer injects a plain comma-separated string. Example:
+%   P\&L Management · M\&A Integration · Digital Transformation ·
+%   Board Governance · International Expansion · Talent Development
+%
+% NOTE: the interpunct (·) must be escaped as \textperiodcentered{}
+% or typed as a Unicode character if using XeLaTeX.
+\section{Core Competencies}
+%%PLACEHOLDER:COMPETENCIES%%
+
+% ----- EXPERIENCE -------------------------------------------
+% Executive roles require scope metadata inside each \cventry.
+% Renderer injects \cventry blocks with this extended format:
+%
+%   \begin{samepage}
+%   \cventry{YEAR--YEAR}{Title}{Company}{Location}{}{
+%     \textit{Scope: \$Xbn revenue | X,000 employees | X countries} \\[4pt]
+%     \begin{itemize}
+%       \item Led [transformation/initiative] → [outcome with metric]
+%       \item Built [capability/team] → [business impact]
+%     \end{itemize}
+%   }
+%   \end{samepage}
+%
+% The scope line (revenue, headcount, geography) is MANDATORY for
+% executive CVs — omitting it makes the seniority unverifiable.
+\section{Experience}
+%%PLACEHOLDER:EXPERIENCE%%
+
+% ----- KEY ACHIEVEMENTS ------------------------------------
+% A 3-column table: Initiative | Outcome | Context/Scope
+% Designed to be scannable in 10 seconds by a board member.
+%
+% Renderer injects rows via \achievementrow{}{}{} defined above.
+% Example rows:
+%   \achievementrow{IPO Readiness Programme}{Led \$800M NYSE listing}{FinTech, 2022}
+%   \achievementrow{EMEA Expansion}{Grew region from 2 to 11 markets}{18 months}
+%   \achievementrow{Cost Transformation}{Delivered \$120M EBITDA improvement}{Manufacturing}
+\section{Key Achievements}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.32\textwidth} X >{\itshape}p{0.22\textwidth} @{}}
+  \toprule
+  \textbf{Initiative} & \textbf{Outcome} & \textbf{Context} \\
+  \midrule
+  %%PLACEHOLDER:ACHIEVEMENTS%%
+  \bottomrule
+\end{tabularx}
+
+% ----- EDUCATION -------------------------------------------
+% Keep concise for executives (year, degree, institution only).
+% Renderer injects \cventry blocks.
+\section{Education}
+%%PLACEHOLDER:EDUCATION%%
+
+% ----- BOARD / ADVISORY ROLES (OPTIONAL) -------------------
+% Include Non-Executive Directorships, Advisory Board seats,
+% and significant committee memberships.
+%
+% Renderer injects \cventry blocks. Example:
+%   \begin{samepage}
+%   \cventry{2020--Present}{Non-Executive Director}{Acme Corp plc}{London}{}{}
+%   \end{samepage}
+%
+% If %%PLACEHOLDER:BOARD%% is empty, the renderer should
+% comment out this entire section to avoid blank headings.
+\section{Board \& Advisory Roles}
+%%PLACEHOLDER:BOARD%%
+
+\end{document}

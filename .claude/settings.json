@@ -1,0 +1,68 @@
+{
+  "hooks": {
+    "SubagentStop": [
+      {
+        "matcher": "interviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && bash tools/build-index.sh; bash tools/validate-hitos.sh || true"
+          }
+        ]
+      },
+      {
+        "matcher": "explorer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && bash tools/build-index.sh; bash tools/validate-hitos.sh || true"
+          }
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "cv-taxonomy": {
+      "path": "skills/cv-taxonomy.md"
+    },
+    "cv-best-practices": {
+      "path": "skills/cv-best-practices.md"
+    },
+    "cv-generation": {
+      "path": "skills/cv-generation.md"
+    },
+    "linkedin-profile": {
+      "path": "skills/linkedin-profile.md"
+    },
+    "market-adaptation": {
+      "path": "skills/market-adaptation.md"
+    },
+    "overleaf-latex": {
+      "path": "skills/overleaf-latex.md"
+    },
+    "interviewing-techniques": {
+      "path": "skills/interviewing-techniques.md"
+    },
+    "profile-schema": {
+      "path": "skills/profile-schema.md"
+    },
+    "health-score": {
+      "path": "skills/health-score.md"
+    },
+    "onboarding": {
+      "path": "skills/onboarding.md"
+    },
+    "reflection-session": {
+      "path": "skills/reflection-session.md"
+    },
+    "career-narrative": {
+      "path": "skills/career-narrative.md"
+    },
+    "confidentiality": {
+      "path": "skills/confidentiality.md"
+    },
+    "orchestrator-protocols": {
+      "path": "skills/orchestrator-protocols.md"
+    }
+  }
+}

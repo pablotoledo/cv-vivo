@@ -1,0 +1,136 @@
+% ============================================================
+% base.tex — General Purpose CV Template for CV Vivo
+% Template: moderncv banking blue | Compiler: XeLaTeX / pdfLaTeX
+% Version: 1.0.0 | CV Vivo pdf-renderer compatible
+%
+% PLACEHOLDER REFERENCE (replaced by pdf-renderer agent):
+%   %%PLACEHOLDER:NAME%%          → Full name
+%   %%PLACEHOLDER:TITLE%%         → Professional title
+%   %%PLACEHOLDER:EMAIL%%         → Email address
+%   %%PLACEHOLDER:PHONE%%         → Phone number
+%   %%PLACEHOLDER:LINKEDIN%%      → LinkedIn username (no URL prefix)
+%   %%PLACEHOLDER:GITHUB%%        → GitHub username (no URL prefix)
+%   %%PLACEHOLDER:SUMMARY%%       → 2-4 line professional summary paragraph
+%   %%PLACEHOLDER:EXPERIENCE%%    → \cventry blocks (see format below)
+%   %%PLACEHOLDER:EDUCATION%%     → \cventry blocks for education
+%   %%PLACEHOLDER:SKILLS%%        → \cvitem blocks grouped by category
+%   %%PLACEHOLDER:CERTIFICATIONS%%→ \cvlistitem blocks
+%   %%PLACEHOLDER:LANGUAGES%%     → \cvitemwithcomment blocks
+%
+% SPECIAL CHARACTERS — escape in injected content:
+%   &  → \&    %  → \%    $  → \$    #  → \#
+%   _  → \_    ^  → \^{}  ~  → \~{}  < → \textless{}  > → \textgreater{}
+% ============================================================
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% ----- Theme -----
+\moderncvstyle{banking}   % Options: banking, casual, classic, oldstyle, fancy
+\moderncvcolor{blue}      % Options: blue, orange, green, red, purple, grey, black
+
+% ----- Header: name and title on separate lines, similar size -----
+\renewcommand*{\namefont}{\fontsize{20}{24}\mdseries\upshape}
+\renewcommand*{\titlefont}{\fontsize{18}{22}\mdseries\upshape}
+\renewcommand*{\titlesymbol}{\\[0.3em]}
+
+% ----- Font (XeLaTeX preferred; falls back to CM with pdfLaTeX) -----
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Source Sans Pro}[
+    BoldFont   = {Source Sans Pro Bold},
+    ItalicFont = {Source Sans Pro Italic}
+  ]
+\fi
+
+% ----- Page geometry -----
+\usepackage[scale=0.82]{geometry}
+\recomputelengths
+
+% ----- ATS Unicode layer (REQUIRED — do not remove) -----
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% ----- Hyperlinks (REQUIRED — do not remove) -----
+\usepackage[hidelinks, unicode, bookmarks=false]{hyperref}
+
+% ----- Microtype (pdfLaTeX only — improves glyph spacing) -----
+\ifXeTeX\else
+  \usepackage{microtype}
+\fi
+
+% ============================================================
+% PERSONAL INFORMATION
+% The pdf-renderer injects each placeholder as plain text.
+% \homepage renders as "linkedin.com/in/<value>" in the PDF.
+% ============================================================
+\name{%%PLACEHOLDER:NAME%%}{}
+\title{%%PLACEHOLDER:TITLE%%}
+\phone[mobile]{%%PLACEHOLDER:PHONE%%}
+\email{%%PLACEHOLDER:EMAIL%%}
+\social[linkedin]{%%PLACEHOLDER:LINKEDIN%%}
+\social[github]{%%PLACEHOLDER:GITHUB%%}
+
+% Uncomment for EU market (requires photo.jpg in same directory):
+% \photo[64pt][0.4pt]{photo.jpg}
+
+% ============================================================
+\begin{document}
+\makecvtitle
+
+% ----- PROFESSIONAL SUMMARY ----------------------------------
+% Renderer injects a plain paragraph (2-4 sentences).
+% Do NOT wrap in \cvitem here; moderncv renders it as body text.
+\section{Professional Summary}
+%%PLACEHOLDER:SUMMARY%%
+
+% ----- EXPERIENCE -------------------------------------------
+% Renderer injects one or more \cventry blocks per role.
+% Format per block:
+%   \begin{samepage}
+%   \cventry{YEAR–YEAR}{Title}{Company}{Location}{}{
+%     \begin{itemize}
+%       \item Achievement 1 (action verb + metric)
+%       \item Achievement 2
+%     \end{itemize}
+%   }
+%   \end{samepage}
+%
+% \begin{samepage}...\end{samepage} prevents a single role from
+% splitting across pages — REQUIRED for ATS-safe rendering.
+\section{Experience}
+%%PLACEHOLDER:EXPERIENCE%%
+
+% ----- EDUCATION --------------------------------------------
+% Renderer injects \cventry blocks. Typical format:
+%   \begin{samepage}
+%   \cventry{YEAR–YEAR}{Degree}{Institution}{Location}{}{}
+%   \end{samepage}
+\section{Education}
+%%PLACEHOLDER:EDUCATION%%
+
+% ----- SKILLS -----------------------------------------------
+% Renderer injects \cvitem blocks grouped by category. Example:
+%   \cvitem{Languages}{Python, JavaScript, SQL}
+%   \cvitem{Frameworks}{React, Django, FastAPI}
+%   \cvitem{Tools}{Git, Docker, Terraform}
+%
+% DO NOT use progress bars or TikZ-based skill meters — they
+% break ATS parsing and are stripped by most applicant systems.
+\section{Skills}
+%%PLACEHOLDER:SKILLS%%
+
+% ----- CERTIFICATIONS ---------------------------------------
+% Renderer injects \cvlistitem blocks. Example:
+%   \cvlistitem{AWS Certified Solutions Architect – Associate (2024)}
+\section{Certifications}
+%%PLACEHOLDER:CERTIFICATIONS%%
+
+% ----- LANGUAGES --------------------------------------------
+% Renderer injects \cvitemwithcomment blocks. Example:
+%   \cvitemwithcomment{Spanish}{Native}{}
+%   \cvitemwithcomment{English}{C1 Advanced}{}
+\section{Languages}
+%%PLACEHOLDER:LANGUAGES%%
+
+\end{document}

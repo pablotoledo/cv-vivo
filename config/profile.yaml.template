@@ -1,0 +1,91 @@
+# =============================================================================
+# CV VIVO — Profile Configuration
+# Copy this file to config/profile.yaml and fill in your details.
+# Fields marked [REQUIRED] must be filled. [OPTIONAL] fields can be left empty.
+# =============================================================================
+
+identity:
+  # [REQUIRED] Your full name as it should appear on your CV
+  nombre_completo: ""
+
+  # [REQUIRED] Professional email address
+  email: ""
+
+  # [REQUIRED] Phone with country code. Format: +XX XXX XXX XXXX
+  telefono: ""
+
+  # [REQUIRED] City of residence
+  ubicacion_ciudad: ""
+
+  # [REQUIRED] Country code (ISO 3166-1 alpha-2 recommended, e.g., ES, US, DE)
+  ubicacion_pais: ""
+
+online:
+  # [REQUIRED] Full LinkedIn URL, e.g., https://linkedin.com/in/yourhandle
+  linkedin_url: ""
+
+  # [OPTIONAL] GitHub profile URL
+  github_url: ""
+
+  # [OPTIONAL] Personal website or portfolio
+  portfolio_url: ""
+
+  # [OPTIONAL] X/Twitter — only include if professionally active
+  twitter_url: ""
+
+professional:
+  # [REQUIRED] Your current job title as it appears on LinkedIn
+  titulo_actual: ""
+
+  # [REQUIRED] Career level
+  # Options: junior | mid | senior | lead | staff | principal | director | vp | c-level
+  seniority: senior
+
+  # [REQUIRED] Primary industry sector (e.g., fintech, healthtech, saas, ecommerce)
+  sector_principal: ""
+
+  # [OPTIONAL] Secondary sector for cross-industry profiles
+  sector_secundario: ""
+
+  # [REQUIRED] Primary target job market
+  # Options: ES | US | UK | DE | LATAM | EU | global
+  mercado_principal: global
+
+  # [OPTIONAL] Secondary target market
+  mercado_secundario: ""
+
+  # [REQUIRED] Total years of professional experience (integer)
+  años_experiencia: 0
+
+idiomas:
+  # [REQUIRED] At least one entry. nivel options: native | C2 | C1 | B2 | B1 | A2
+  - idioma: ""
+    nivel: native
+  # Add more languages as needed:
+  # - idioma: English
+  #   nivel: C1
+
+cv_preferences:
+  # [OPTIONAL] Is a professional photo available in assets/photo.jpg?
+  foto_disponible: false
+
+  # [OPTIONAL] Output format. Options: pdf | markdown | both
+  formato_preferido: pdf
+
+  # [OPTIONAL] CV template. Options: base | tecnico | ejecutivo | auto
+  # "auto" selects based on your seniority and sector
+  template_preferido: auto
+
+  # [OPTIONAL] Target CV length. Options: 1-page | 2-page | auto
+  # "auto" = 1-page if <5 years experience, 2-page otherwise
+  longitud_preferida: auto
+
+meta:
+  # [REQUIRED] Date this profile was created. Format: YYYY-MM-DD
+  fecha_creacion: ""
+
+  # [REQUIRED] Date of last update. Format: YYYY-MM-DD
+  ultima_actualizacion: ""
+
+  # [REQUIRED] CV Vivo version when this profile was created
+  version_sistema: "1.0.0"

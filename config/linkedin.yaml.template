@@ -1,0 +1,15 @@
+# CV Vivo — LinkedIn Configuration
+# Copy to config/linkedin.yaml and fill in your details.
+
+# [REQUIRED] Your LinkedIn profile URL
+profile_url: ""
+
+# [OPTIONAL] Sections to manage (leave as-is for defaults)
+managed_sections:
+  - headline
+  - about
+  - experience
+  - education
+  - skills
+  - certifications
+  - featured

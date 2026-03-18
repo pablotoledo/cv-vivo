@@ -1,0 +1,170 @@
+% ============================================================
+% tecnico.tex — Technical / Engineering CV Template for CV Vivo
+% Template: moderncv banking blue | Compiler: XeLaTeX / pdfLaTeX
+% Version: 1.0.0 | CV Vivo pdf-renderer compatible
+%
+% LAYOUT ORDER: Summary → Technical Skills → Experience →
+%               Projects (optional) → Education → Certifications
+%
+% PLACEHOLDER REFERENCE (replaced by pdf-renderer agent):
+%   %%PLACEHOLDER:NAME%%          → Full name
+%   %%PLACEHOLDER:TITLE%%         → Technical title / specialisation
+%   %%PLACEHOLDER:EMAIL%%         → Email address
+%   %%PLACEHOLDER:PHONE%%         → Phone number
+%   %%PLACEHOLDER:LINKEDIN%%      → LinkedIn username
+%   %%PLACEHOLDER:GITHUB%%        → GitHub username (shown prominently)
+%   %%PLACEHOLDER:SUMMARY%%       → 2-3 line technical profile
+%   %%PLACEHOLDER:SKILLS%%        → \cvitem blocks per tech category
+%   %%PLACEHOLDER:EXPERIENCE%%    → \cventry blocks per role
+%   %%PLACEHOLDER:PROJECTS%%      → \cventry blocks for open-source / side projects
+%   %%PLACEHOLDER:EDUCATION%%     → \cventry blocks
+%   %%PLACEHOLDER:CERTIFICATIONS%%→ \cvlistitem blocks
+%
+% SPECIAL CHARACTERS — escape in injected content:
+%   &  → \&    %  → \%    $  → \$    #  → \#
+%   _  → \_    ^  → \^{}  ~  → \~{}
+% ============================================================
+
+\documentclass[10pt,a4paper,sans]{moderncv}
+
+% ----- Theme -----
+% banking style chosen for ATS-optimised single-column linear flow.
+% No floating sidebars → better text extraction by ATS engines.
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% ----- Header font sizes -----
+\renewcommand*{\namefont}{\fontsize{20}{24}\mdseries\upshape}
+\renewcommand*{\titlefont}{\fontsize{18}{22}\mdseries\upshape}
+% \titlesymbol does not exist in moderncv 2023+; title renders on its own line by default.
+
+% ----- Redefine cventry: preserve banking visual hierarchy, allow page breaks -----
+% Original moderncv banking wraps bullet content in a minipage (prevents page breaks).
+% This redefinition keeps the two-line tabular header (bold title + year, italic company + location)
+% but removes the minipage so long entries can break naturally across pages.
+\usepackage{etoolbox}
+\AtBeginDocument{%
+  \renewcommand*{\cventry}[7][.25em]{%
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}%
+      {\bfseries#3} & {\bfseries#2}\\%
+      {\itshape#4\ifthenelse{\equal{#5}{}}{}{, #5}} & {\itshape#6}\\%
+    \end{tabular*}%
+    \ifx&#7&\else\par\vspace{0.2em}\small#7\fi%
+    \par\addvspace{#1}%
+  }%
+}
+
+% ----- Font -----
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Source Sans Pro}[
+    BoldFont   = {Source Sans Pro Bold},
+    ItalicFont = {Source Sans Pro Italic}
+  ]
+\fi
+
+% ----- Page geometry -----
+% Slightly tighter margins than base.tex to fit more technical content.
+\usepackage[scale=0.85]{geometry}
+\recomputelengths
+
+% ----- ATS Unicode layer (REQUIRED) -----
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% ----- Hyperlinks (REQUIRED) -----
+\usepackage[hidelinks, unicode, bookmarks=false]{hyperref}
+
+% ----- Microtype -----
+\ifXeTeX\else
+  \usepackage{microtype}
+\fi
+
+% ============================================================
+% PERSONAL INFORMATION
+% GitHub is placed as the second social link so it appears
+% prominently in the header — important for tech recruiters.
+% ============================================================
+\name{%%PLACEHOLDER:NAME%%}{}
+\title{%%PLACEHOLDER:TITLE%%}
+\phone[mobile]{%%PLACEHOLDER:PHONE%%}
+\email{%%PLACEHOLDER:EMAIL%%}
+\social[github]{%%PLACEHOLDER:GITHUB%%}
+\social[linkedin]{%%PLACEHOLDER:LINKEDIN%%}
+
+% Uncomment for EU market:
+% \photo[64pt][0.4pt]{photo.jpg}
+
+% ============================================================
+\begin{document}
+\makecvtitle
+
+% ----- TECHNICAL SUMMARY ------------------------------------
+% Keep to 2-3 sentences. Focus on tech stack + impact scope.
+% Renderer injects a plain paragraph — no \cvitem wrapper needed.
+\section{Summary}
+%%PLACEHOLDER:SUMMARY%%
+
+% ----- TECHNICAL SKILLS ------------------------------------
+% THIS SECTION IS INTENTIONALLY PLACED BEFORE EXPERIENCE.
+% Tech recruiters scan this section first.
+%
+% Renderer injects \cvitem blocks grouped by category. Example:
+%   \cvitem{Languages}{Python, Go, TypeScript, Rust}
+%   \cvitem{Backend}{FastAPI, gRPC, Celery, Redis}
+%   \cvitem{Frontend}{React, Next.js, TailwindCSS}
+%   \cvitem{Data}{PostgreSQL, Snowflake, dbt, Spark}
+%   \cvitem{DevOps}{Kubernetes, Terraform, GitHub Actions, Datadog}
+%   \cvitem{Cloud}{AWS (EC2, S3, Lambda, RDS), GCP}
+%
+% DO NOT use skill bars, TikZ meters, or icon-based lists.
+% These break ATS text extraction and add zero signal.
+\section{Technical Skills}
+%%PLACEHOLDER:SKILLS%%
+
+% ----- EXPERIENCE -------------------------------------------
+% Renderer injects \cventry blocks directly — NO \begin{samepage} wrapper.
+% Allow LaTeX to break entries naturally across pages; this prevents
+% large blank spaces at the bottom of pages.
+%
+% \begin{samepage} is reserved for short sections (Education, Certifications)
+% where a 1-3 line block should not be split.
+%
+% Preferred bullet format:
+%   \item [Action verb] [what you built/did] → [quantified impact]
+%   Example: Migrated monolith to microservices → reduced p99 latency by 40\%
+\section{Experience}
+%%PLACEHOLDER:EXPERIENCE%%
+
+% ----- PROJECTS (OPTIONAL) ----------------------------------
+% Include open-source contributions, side projects, or internal
+% tools with external visibility (public repos, blog posts, etc.)
+%
+% Renderer injects \cventry blocks. Example:
+%   \begin{samepage}
+%   \cventry{2023--Present}{Maintainer}{my-oss-lib}{github.com/user/my-oss-lib}{}{
+%     \begin{itemize}
+%       \item 1.2k GitHub stars; 30+ contributors worldwide
+%       \item Async-first Python library for streaming LLM responses
+%     \end{itemize}
+%   }
+%   \end{samepage}
+%
+% If %%PLACEHOLDER:PROJECTS%% is empty, the renderer should
+% comment out this entire section header to avoid blank sections.
+\section{Projects}
+%%PLACEHOLDER:PROJECTS%%
+
+% ----- EDUCATION --------------------------------------------
+\section{Education}
+%%PLACEHOLDER:EDUCATION%%
+
+% ----- CERTIFICATIONS ---------------------------------------
+% Renderer injects \cvlistitem blocks. Example:
+%   \cvlistitem{AWS Certified Solutions Architect – Professional (2024)}
+%   \cvlistitem{Certified Kubernetes Administrator – CKA (2023)}
+\section{Certifications}
+%%PLACEHOLDER:CERTIFICATIONS%%
+
+\end{document}
